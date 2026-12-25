@@ -71,7 +71,8 @@ export default async function PublicProfilePage({ params }: Props) {
 
     const { deviceType, browser, os } = parseUserAgent(userAgent)
 
-    supabase
+    // Sans « await », la requête Supabase n'est jamais envoyée.
+    const { error: viewError } = await supabase
       .from('profile_views')
       .insert({
         profile_id: profile.id,
@@ -84,6 +85,7 @@ export default async function PublicProfilePage({ params }: Props) {
         country,
         city,
       })
+    if (viewError) console.error('Visite non enregistrée :', viewError.message)
   }
 
   const typedProfile: Profile = {
