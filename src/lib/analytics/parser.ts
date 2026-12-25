@@ -35,10 +35,11 @@ export function parseUserAgent(userAgent: string): ParsedUA {
   let os = 'Other'
   if (/windows nt/.test(ua)) {
     os = 'Windows'
+  } else if (/iphone|ipod|ipad/.test(ua)) {
+    // Avant macOS : un iPhone annonce aussi « like Mac OS X »
+    os = 'iOS'
   } else if (/macintosh|mac os x/.test(ua)) {
     os = 'macOS'
-  } else if (/iphone|ipod|ipad/.test(ua)) {
-    os = 'iOS'
   } else if (/android/.test(ua)) {
     os = 'Android'
   } else if (/x11|linux/.test(ua)) {
