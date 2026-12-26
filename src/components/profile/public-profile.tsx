@@ -97,18 +97,18 @@ export function PublicProfile({ profile, showBranding }: PublicProfileProps) {
 
   if (phones[0]) quickActions.push({
     key: 'phone', href: `tel:${phones[0].number}`, bg: accent,
-    icon: <Phone size={22} color={textColor} strokeWidth={2.5} />, label: 'Appeler',
+    icon: <Phone size={28} color={textColor} strokeWidth={2.5} />, label: 'Appeler',
   })
   if (emails[0]) quickActions.push({
     key: 'email', href: `mailto:${emails[0].email}`, bg: accent,
-    icon: <Mail size={22} color={textColor} strokeWidth={2.5} />, label: 'Email',
+    icon: <Mail size={28} color={textColor} strokeWidth={2.5} />, label: 'Email',
   })
   links.slice(0, 3).forEach((link) => {
     const slug = link.platform.toLowerCase()
     const bg = PLATFORM_COLORS[slug] || accent
     quickActions.push({
       key: link.id, href: normalizeUrl(link.url), bg,
-      icon: <BrandIcon platform={slug} color={textColor} size={22} />, label: link.title,
+      icon: <BrandIcon platform={slug} color={textColor} size={28} />, label: link.title,
     })
   })
 
@@ -120,7 +120,7 @@ export function PublicProfile({ profile, showBranding }: PublicProfileProps) {
       <div className="relative min-h-screen">
         <ProfileHeader profile={profile} />
 
-        <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col pt-16 pb-28">
+        <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col pt-[72px] sm:pt-20 pb-28">
 
           {/* Identity */}
           {(profile.first_name || profile.last_name || profile.full_name || profile.job_title || profile.company) && (() => {
@@ -160,15 +160,15 @@ export function PublicProfile({ profile, showBranding }: PublicProfileProps) {
 
           {/* Quick action circles */}
           {quickActions.length > 0 && (
-            <motion.div variants={item} className="flex items-start justify-center gap-2.5 px-4 pb-3 flex-nowrap overflow-x-auto">
+            <motion.div variants={item} className="flex items-start gap-1.5 min-[375px]:gap-3 px-3 pb-3 flex-nowrap overflow-x-auto">
               {quickActions.map((a) => (
                 <a key={a.key} href={a.href} target="_blank" rel="noopener noreferrer"
-                  className="flex flex-col items-center gap-1 flex-shrink-0">
-                  <div className="w-14 h-14 rounded-full flex items-center justify-center shadow-md active:scale-95 transition-transform"
+                  className="flex flex-col items-center gap-1.5 flex-1 min-w-[52px] max-w-16 first:ml-auto last:mr-auto">
+                  <div className="w-full aspect-square rounded-full flex items-center justify-center shadow-md active:scale-95 transition-transform"
                     style={{ backgroundColor: a.bg }}>
                     {a.icon}
                   </div>
-                  <span className="text-xs text-gray-500 font-medium whitespace-nowrap">{a.label}</span>
+                  <span className="text-[11px] min-[375px]:text-sm text-gray-500 font-medium whitespace-nowrap">{a.label}</span>
                 </a>
               ))}
             </motion.div>
@@ -177,16 +177,16 @@ export function PublicProfile({ profile, showBranding }: PublicProfileProps) {
           {/* Bio */}
           {profile.bio && (
             <motion.div variants={item} className="px-5 pt-4 pb-4">
-              <h3 className="text-base font-bold text-gray-900 mb-2">{profile.bio_title || 'À propos'}</h3>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">{profile.bio_title || 'À propos'}</h3>
               <p className="text-base text-gray-700 leading-relaxed">{profile.bio}</p>
             </motion.div>
           )}
 
           {/* Location */}
           {profile.location && (
-            <motion.div variants={item} className={`px-5 flex items-center gap-2 ${profile.bio ? 'pt-0 pb-4' : 'py-4'}`}>
-              <MapPin className="w-5 h-5 flex-shrink-0" style={{ color: accent }} />
-              <span className="text-base font-semibold text-gray-700">{profile.location}</span>
+            <motion.div variants={item} className={`px-5 flex items-center gap-2.5 ${profile.bio ? 'pt-0 pb-4' : 'py-4'}`}>
+              <MapPin className="w-6 h-6 flex-shrink-0" style={{ color: accent }} />
+              <span className="text-lg font-semibold text-gray-700">{profile.location}</span>
             </motion.div>
           )}
 
@@ -195,7 +195,7 @@ export function PublicProfile({ profile, showBranding }: PublicProfileProps) {
             <motion.div variants={item} className="px-5 pb-5">
               {/* Toggle */}
               <div className="flex items-center justify-between mb-4">
-                <span className="text-sm font-semibold text-gray-600">Contacts & liens</span>
+                <span className="text-base font-semibold text-gray-600">Contacts & liens</span>
                 <div className="flex items-center bg-gray-100 rounded-lg p-0.5">
                   <button
                     onClick={() => setViewMode('list')}
@@ -217,16 +217,16 @@ export function PublicProfile({ profile, showBranding }: PublicProfileProps) {
                 <div className="grid grid-cols-5 gap-x-2 gap-y-4">
                   {phones.map((phone, i) => (
                     <a key={phone.id ?? `phone-${i}`} href={`tel:${phone.number}`} target="_blank" rel="noopener noreferrer"
-                      className="flex flex-col items-center gap-1.5 active:scale-95 transition-transform">
-                      <Phone size={28} style={{ color: accent }} strokeWidth={1.8} />
-                      <span className="text-xs text-gray-500 font-medium text-center leading-tight">{phone.label}</span>
+                      className="flex flex-col items-center gap-2 active:scale-95 transition-transform">
+                      <Phone size={32} style={{ color: accent }} strokeWidth={1.8} />
+                      <span className="text-sm text-gray-500 font-medium text-center leading-tight">{phone.label}</span>
                     </a>
                   ))}
                   {emails.map((em, i) => (
                     <a key={em.id ?? `email-${i}`} href={`mailto:${em.email}`} target="_blank" rel="noopener noreferrer"
-                      className="flex flex-col items-center gap-1.5 active:scale-95 transition-transform">
-                      <Mail size={28} style={{ color: accent }} strokeWidth={1.8} />
-                      <span className="text-xs text-gray-500 font-medium text-center leading-tight">{em.label}</span>
+                      className="flex flex-col items-center gap-2 active:scale-95 transition-transform">
+                      <Mail size={32} style={{ color: accent }} strokeWidth={1.8} />
+                      <span className="text-sm text-gray-500 font-medium text-center leading-tight">{em.label}</span>
                     </a>
                   ))}
                   {links.map((link, i) => {
@@ -234,9 +234,9 @@ export function PublicProfile({ profile, showBranding }: PublicProfileProps) {
                     const color = PLATFORM_COLORS[slug] || accent
                     return (
                       <a key={link.id ?? `link-${i}`} href={normalizeUrl(link.url)} target="_blank" rel="noopener noreferrer"
-                        className="flex flex-col items-center gap-1.5 active:scale-95 transition-transform">
-                        <BrandIcon platform={slug} color={color} size={28} />
-                        <span className="text-xs text-gray-500 font-medium text-center leading-tight">{link.title}</span>
+                        className="flex flex-col items-center gap-2 active:scale-95 transition-transform">
+                        <BrandIcon platform={slug} color={color} size={32} />
+                        <span className="text-sm text-gray-500 font-medium text-center leading-tight">{link.title}</span>
                       </a>
                     )
                   })}
@@ -247,13 +247,13 @@ export function PublicProfile({ profile, showBranding }: PublicProfileProps) {
               {viewMode === 'list' && (
                 <div className="flex flex-col divide-y divide-gray-100">
                   {phones.map((phone, i) => (
-                    <div key={phone.id ?? `phone-${i}`} className="flex items-center gap-3 py-3">
-                      <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${accent}18` }}>
-                        <Phone size={18} style={{ color: accent }} strokeWidth={1.8} />
+                    <div key={phone.id ?? `phone-${i}`} className="flex items-center gap-4 py-4">
+                      <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${accent}18` }}>
+                        <Phone size={22} style={{ color: accent }} strokeWidth={1.8} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs text-gray-400 font-medium truncate">{phone.label}</p>
-                        <a href={`tel:${phone.number}`} className="text-sm font-semibold text-gray-800 truncate block hover:underline">
+                        <p className="text-sm text-gray-400 font-medium truncate">{phone.label}</p>
+                        <a href={`tel:${phone.number}`} className="text-sm min-[375px]:text-base font-semibold text-gray-800 [overflow-wrap:anywhere] leading-snug block hover:underline">
                           {phone.number}
                         </a>
                       </div>
@@ -261,13 +261,13 @@ export function PublicProfile({ profile, showBranding }: PublicProfileProps) {
                     </div>
                   ))}
                   {emails.map((em, i) => (
-                    <div key={em.id ?? `email-${i}`} className="flex items-center gap-3 py-3">
-                      <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${accent}18` }}>
-                        <Mail size={18} style={{ color: accent }} strokeWidth={1.8} />
+                    <div key={em.id ?? `email-${i}`} className="flex items-center gap-4 py-4">
+                      <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${accent}18` }}>
+                        <Mail size={22} style={{ color: accent }} strokeWidth={1.8} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs text-gray-400 font-medium truncate">{em.label}</p>
-                        <a href={`mailto:${em.email}`} className="text-sm font-semibold text-gray-800 truncate block hover:underline">
+                        <p className="text-sm text-gray-400 font-medium truncate">{em.label}</p>
+                        <a href={`mailto:${em.email}`} className="text-sm min-[375px]:text-base font-semibold text-gray-800 [overflow-wrap:anywhere] leading-snug block hover:underline">
                           {em.email}
                         </a>
                       </div>
@@ -278,13 +278,13 @@ export function PublicProfile({ profile, showBranding }: PublicProfileProps) {
                     const slug = link.platform.toLowerCase()
                     const color = PLATFORM_COLORS[slug] || accent
                     return (
-                      <div key={link.id ?? `link-${i}`} className="flex items-center gap-3 py-3">
-                        <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${color}18` }}>
-                          <BrandIcon platform={slug} color={color} size={18} />
+                      <div key={link.id ?? `link-${i}`} className="flex items-center gap-4 py-4">
+                        <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${color}18` }}>
+                          <BrandIcon platform={slug} color={color} size={22} />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs text-gray-400 font-medium truncate">{link.title}</p>
-                          <a href={normalizeUrl(link.url)} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-gray-800 truncate block hover:underline">
+                          <p className="text-sm text-gray-400 font-medium truncate">{link.title}</p>
+                          <a href={normalizeUrl(link.url)} target="_blank" rel="noopener noreferrer" className="text-sm min-[375px]:text-base font-semibold text-gray-800 [overflow-wrap:anywhere] leading-snug block hover:underline">
                             {link.url.replace(/^https?:\/\//, '')}
                           </a>
                         </div>

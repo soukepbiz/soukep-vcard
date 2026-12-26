@@ -48,10 +48,10 @@ export function CoverUpload({ userId, currentUrl, onUpload }: CoverUploadProps) 
   return (
     <>
       <div className="relative w-full">
-        {/* Cover preview / upload zone — ratio 10:5.3 matches public card (448px / 200px) */}
+        {/* Cover preview / upload zone — matches public card (200px height) */}
         <div
           className="relative w-full rounded-2xl overflow-hidden bg-gradient-to-r from-[#E6F4FF] to-[#B3DBFF] border-2 border-dashed border-gray-200 hover:border-[#33ADFF] transition-colors cursor-pointer group"
-          style={{ aspectRatio: '448 / 200' }}
+          style={{ height: '200px' }}
           onClick={() => inputRef.current?.click()}
         >
           {currentUrl ? (
@@ -106,7 +106,7 @@ export function CoverUpload({ userId, currentUrl, onUpload }: CoverUploadProps) 
       {cropSrc && (
         <ImageCropModal
           imageSrc={cropSrc}
-          aspect={3}
+          aspect={448 / 200}
           shape="rect"
           onConfirm={handleCropConfirm}
           onCancel={() => setCropSrc(null)}

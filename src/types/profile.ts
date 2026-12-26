@@ -46,6 +46,7 @@ export interface Profile {
   updated_at: string
   cover_border_radius?: boolean
   header_alignment?: 'left' | 'center' | 'right'
+  avatar_alignment?: 'left' | 'center' | 'right'
 }
 
 export type SubscriptionType = 'free' | 'premium' | 'lifetime'

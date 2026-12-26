@@ -6,7 +6,7 @@ import { isPremium } from '@/lib/utils'
 const ALLOWED_FIELDS = [
   'username', 'first_name', 'last_name', 'full_name', 'job_title', 'company', 'bio', 'bio_title',
   'avatar_url', 'cover_url', 'social_links', 'phone_numbers', 'emails',
-  'location', 'accent_color', 'text_color', 'is_published',
+  'location', 'accent_color', 'text_color', 'is_published', 'header_alignment', 'cover_border_radius', 'avatar_alignment',
 ]
 
 export async function GET() {

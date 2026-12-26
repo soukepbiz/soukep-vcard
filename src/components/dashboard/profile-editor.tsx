@@ -54,7 +54,7 @@ interface ProfileEditorProps {
   profile: Profile
 }
 
-type Tab = 'info' | 'links' | 'theme' | 'display'
+type Tab = 'info' | 'links' | 'display'
 
 export function ProfileEditor({ profile: initialProfile }: ProfileEditorProps) {
   const [profile, setProfile] = useState(initialProfile)
@@ -108,8 +108,7 @@ export function ProfileEditor({ profile: initialProfile }: ProfileEditorProps) {
   const tabs: { id: Tab; label: string }[] = [
     { id: 'info', label: 'Infos' },
     { id: 'links', label: 'Liens' },
-    { id: 'theme', label: 'Thème' },
-    { id: 'display', label: 'Affichage' },
+    { id: 'display', label: 'Affichage & Thème' },
   ]
 
   const SaveButton = ({ full }: { full?: boolean }) => (
@@ -340,22 +339,22 @@ export function ProfileEditor({ profile: initialProfile }: ProfileEditorProps) {
         </div>
       )}
 
-      {tab === 'theme' && (
-        <div className="flex flex-col gap-4">
-          <ThemeEditor
-            accentColor={profile.accent_color || '#0099FF'}
-            textColor={profile.text_color || '#FFFFFF'}
-            onChangeAccent={(color) => update('accent_color', color)}
-            onChangeText={(color) => update('text_color', color)}
-            isPremium={premium}
-            extractedColor={extractedColor}
-          />
-          <SaveButton full />
-        </div>
-      )}
-
       {tab === 'display' && (
         <div className="flex flex-col gap-5">
+          {/* Theme Editor */}
+          <div>
+            <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Thème</p>
+            <ThemeEditor
+              accentColor={profile.accent_color || '#0099FF'}
+              textColor={profile.text_color || '#FFFFFF'}
+              onChangeAccent={(color) => update('accent_color', color)}
+              onChangeText={(color) => update('text_color', color)}
+              isPremium={premium}
+              extractedColor={extractedColor}
+            />
+          </div>
+
+          {/* Display Settings */}
           <div>
             <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Paramètres d'affichage</p>
 
@@ -369,6 +368,26 @@ export function ProfileEditor({ profile: initialProfile }: ProfileEditorProps) {
                     onClick={() => update('header_alignment' as any, align)}
                     className={`py-2 px-3 rounded-lg border-2 transition-all text-sm font-medium ${
                       (profile as any).header_alignment === align
+                        ? 'border-[#0099FF] bg-[#0099FF] text-white'
+                        : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300'
+                    }`}
+                  >
+                    {align === 'left' ? 'Gauche' : align === 'center' ? 'Centre' : 'Droite'}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Avatar Alignment */}
+            <div className="flex flex-col gap-3 mb-6">
+              <label className="text-sm font-medium text-gray-700">Alignement de la photo de profil</label>
+              <div className="grid grid-cols-3 gap-2">
+                {(['left', 'center', 'right'] as const).map((align) => (
+                  <button
+                    key={align}
+                    onClick={() => update('avatar_alignment' as any, align)}
+                    className={`py-2 px-3 rounded-lg border-2 transition-all text-sm font-medium ${
+                      (profile as any).avatar_alignment === align
                         ? 'border-[#0099FF] bg-[#0099FF] text-white'
                         : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300'
                     }`}

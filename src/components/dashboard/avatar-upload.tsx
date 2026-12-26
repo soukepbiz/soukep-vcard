@@ -47,8 +47,8 @@ export function AvatarUpload({ userId, currentUrl, onUpload }: AvatarUploadProps
     <>
       <div className="flex flex-col items-center gap-2">
         <div className="relative">
-          {/* Avatar circle */}
-          <div className="relative w-24 h-24 rounded-full overflow-hidden bg-gray-100 border-2 border-dashed border-gray-300">
+          {/* Avatar circle — matches public display sizes */}
+          <div className="relative w-28 h-28 rounded-full overflow-hidden bg-gray-100 border-2 border-dashed border-gray-300">
             {currentUrl ? (
               <Image src={currentUrl} alt="Avatar" fill className="object-cover" sizes="96px" />
             ) : (

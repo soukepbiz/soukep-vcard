@@ -1,6 +1,6 @@
 export const dynamic = 'force-dynamic'
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   description: "Créez votre carte de visite digitale professionnelle et partagez-la en un clic.",
   icons: { icon: '/favicon.png', apple: '/favicon.png' },
 };
+
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, maximumScale: 5, userScalable: true };
 
 export default function RootLayout({
   children,

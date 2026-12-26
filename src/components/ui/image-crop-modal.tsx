@@ -18,8 +18,12 @@ async function getCroppedBlob(imageSrc: string, pixelCrop: Area): Promise<Blob> 
     i.crossOrigin = 'anonymous'
     i.onload = () => res(i)
     i.onerror = rej
-    // Add cache-busting to bypass CORS cache on Supabase CDN
-    i.src = imageSrc.includes('?') ? imageSrc + '&cb=' + Date.now() : imageSrc + '?cb=' + Date.now()
+    // Add cache-busting only for HTTP(S) URLs, not for data URLs
+    if (imageSrc.startsWith('data:')) {
+      i.src = imageSrc
+    } else {
+      i.src = imageSrc.includes('?') ? imageSrc + '&cb=' + Date.now() : imageSrc + '?cb=' + Date.now()
+    }
   })
   const canvas = document.createElement('canvas')
   canvas.width = pixelCrop.width
